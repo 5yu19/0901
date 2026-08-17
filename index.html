@@ -1,0 +1,2051 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>archiving trends.com - Y2K Dress Up Game</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600&family=Space+Grotesk:wght@400;600;700&family=VT323&family=Galmuri9&family=NeoDunggeunmo&display=swap" rel="stylesheet">
+<style>
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+user-select: none;
+}
+/* =========================================================
+[PART 1: 2000년대 CRT 윈도우 미니홈피 데스크톱 감성]
+========================================================= */
+body {
+display: flex;
+justify-content: center;
+align-items: center;
+min-height: 100vh;
+background-color: #ff3385;
+background-image:
+radial-gradient(#80edd0 26%, transparent 26%),
+radial-gradient(#a0d8ef 26%, transparent 26%),
+radial-gradient(#ffb3da 26%, transparent 26%);
+background-size: 52px 52px;
+background-position: 0 0, 26px 26px, 26px 0;
+font-family: 'NeoDunggeunmo', 'Galmuri9', monospace;
+padding: 20px;
+color: #222;
+position: relative;
+transition: all 0.4s ease;
+overflow: hidden;
+}
+/* CRT 모니터 스캔라인 효과 */
+.crt-overlay {
+position: fixed;
+top: 0; left: 0; width: 100%; height: 100%;
+background:
+linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.15) 50%),
+radial-gradient(ellipse at center, rgba(0,0,0,0) 60%, rgba(0,0,0,0.3) 100%);
+background-size: 100% 3px, 100% 100%;
+pointer-events: none;
+z-index: 1000;
+opacity: 0.4;
+}
+.part1-deco {
+position: absolute;
+pointer-events: none;
+z-index: 20;
+animation: part1Float 4s infinite ease-in-out;
+}
+@keyframes part1Float {
+0% { transform: translateY(0px) rotate(0deg); }
+50% { transform: translateY(-8px) rotate(6deg); }
+100% { transform: translateY(0px) rotate(0deg); }
+}
+.p1-retro-logo {
+position: absolute;
+bottom: 25px;
+right: 35px;
+font-family: 'Brush Script MT', 'Comic Sans MS', cursive, sans-serif;
+font-size: 32px;
+color: #ffffff;
+text-shadow: 2px 2px 0px #b30059;
+transform: rotate(-8deg);
+z-index: 5;
+}
+/* === Part 1: 메인 윈도우 창 === */
+.browser-window {
+width: 1080px;
+height: 680px;
+background-color: #0055ea;
+border-radius: 6px;
+box-shadow: 6px 6px 0px rgba(0, 0, 0, 0.35), 0 20px 45px rgba(255, 0, 127, 0.35);
+border: 3px solid #0055ea;
+display: flex;
+flex-direction: column;
+overflow: hidden;
+position: relative;
+z-index: 15;
+transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.browser-window.closing {
+transform: scale(0.1) rotate(-10deg);
+opacity: 0;
+pointer-events: none;
+}
+.browser-window.closed { display: none !important; }
+.browser-window.minimized { height: 42px !important; overflow: hidden; }
+.browser-window.maximized { width: 98vw !important; height: 95vh !important; border-radius: 6px; }
+
+/* 젤리슈즈 창 (왼쪽 하단) */
+.deco-window-1 {
+position: absolute;
+bottom: 25px;
+left: 30px;
+width: 280px;
+background: #ece9d8;
+border: 2px solid #ffffff;
+border-right: 2px solid #404040;
+border-bottom: 2px solid #404040;
+box-shadow: 4px 4px 0px rgba(0,0,0,0.3);
+font-size: 11px;
+z-index: 30;
+transform: rotate(-2deg);
+}
+.deco-window-1 .title, .deco-window-2 .title {
+background: linear-gradient(90deg, #0058ee, #3593ff);
+color: white;
+padding: 3px 6px;
+font-weight: bold;
+font-size: 11px;
+display: flex;
+justify-content: space-between;
+}
+.deco-window-1 .body, .deco-window-2 .body {
+padding: 10px;
+text-align: left;
+color: #333;
+line-height: 1.5;
+font-size: 11px;
+}
+
+/* 줄이어폰 창 (우측 상단) */
+.deco-window-2 {
+position: absolute;
+top: 25px;
+right: 30px;
+width: 280px;
+background: #ece9d8;
+border: 2px solid #ffffff;
+border-right: 2px solid #404040;
+border-bottom: 2px solid #404040;
+box-shadow: 4px 4px 0px rgba(0,0,0,0.3);
+font-size: 11px;
+z-index: 5;
+transform: rotate(2.5deg);
+}
+.deco-window-2 .title {
+background: linear-gradient(90deg, #ff007f, #ff66cc);
+color: white;
+padding: 3px 6px;
+font-weight: bold;
+font-size: 11px;
+display: flex;
+justify-content: space-between;
+}
+
+.tab-bar { display: flex; align-items: center; justify-content: space-between; color: white; font-size: 12px; font-weight: bold; text-shadow: 1px 1px #002266; }
+.window-dots { display: flex; gap: 4px; }
+
+.dot {
+width: 16px;
+height: 16px;
+border-radius: 0;
+background: #ece9d8;
+border: 1px solid #fff;
+border-right-color: #707070;
+border-bottom-color: #707070;
+cursor: pointer;
+display: flex;
+justify-content: center;
+align-items: center;
+font-weight: bold;
+font-size: 10px;
+color: #333;
+}
+.dot-red { background: linear-gradient(180deg, #e0836e 0%, #ba2b0f 100%); color: #fff; }
+.dot-yellow, .dot-green { background: linear-gradient(180deg, #ece9d8 0%, #d8d4c4 100%); color: #333; }
+.dot-red::before { content: '✕'; font-size: 9px; }
+.dot-yellow::before { content: '_'; font-size: 9px; line-height: 6px; }
+.dot-green::before { content: '🗖'; font-size: 8px; }
+.tab { display: none; }
+
+/* 주소창 및 우측 액션 영역 */
+.address-bar-container {
+background-color: #ece9d8;
+padding: 5px 12px;
+display: flex;
+align-items: center;
+gap: 12px;
+margin: 0 -8px -4px -8px;
+border-top: 1px solid #fff;
+font-size: 11px;
+color: #000;
+}
+.address-bar {
+background-color: #ffffff;
+border-radius: 0;
+flex-grow: 1;
+display: flex;
+align-items: center;
+padding: 2px 10px;
+gap: 8px;
+font-size: 11px;
+color: #333;
+border: 1px solid #7f9db9;
+box-shadow: inset 1px 1px 1px rgba(0,0,0,0.1);
+position: relative;
+}
+.address-bar input {
+border: none;
+outline: none;
+width: 100%;
+font-size: 11px;
+color: #333;
+font-family: inherit;
+background: transparent;
+}
+
+/* 별 아이콘 토글 */
+.star-btn {
+cursor: pointer;
+display: flex;
+align-items: center;
+justify-content: center;
+width: 22px;
+height: 22px;
+transition: transform 0.15s ease;
+}
+.star-btn:active { transform: scale(0.85); }
+
+.star-btn .jelly-star-svg .star-outer {
+fill: rgba(230, 238, 245, 0.85);
+stroke: #777;
+stroke-width: 2.5;
+transition: all 0.25s ease;
+}
+.star-btn .jelly-star-svg .star-inner {
+fill: rgba(255, 255, 255, 0.6);
+transition: all 0.25s ease;
+}
+
+.star-btn.starred .jelly-star-svg .star-outer {
+fill: url(#starGlassGrad);
+stroke: #ffffff;
+stroke-width: 3;
+filter: drop-shadow(0 0 6px rgba(255, 130, 180, 0.8));
+}
+.star-btn.starred .jelly-star-svg .star-inner {
+fill: url(#starPinkGrad);
+}
+
+.browser-actions {
+display: flex;
+align-items: center;
+gap: 14px;
+padding-right: 4px;
+}
+
+/* 공통 점 3개 메뉴 버튼 */
+.more-dots-btn {
+display: flex;
+flex-direction: column;
+gap: 3.5px;
+cursor: pointer;
+padding: 4px 2px;
+align-items: center;
+justify-content: center;
+}
+.more-dots-btn span {
+width: 4px;
+height: 4px;
+background: #444;
+border-radius: 50%;
+display: block;
+}
+
+/* Part 1 전용 액션 */
+.p1-toolbar-btns {
+display: flex;
+align-items: center;
+}
+
+/* Part 2 전용 액션 */
+.p2-action-group {
+display: none;
+align-items: center;
+gap: 14px;
+}
+.profile-avatar-circle {
+width: 28px;
+height: 28px;
+border-radius: 50%;
+background: #0096c7;
+display: flex;
+align-items: center;
+justify-content: center;
+cursor: pointer;
+border: 2px solid #ffffff;
+box-shadow: 0 2px 8px rgba(0, 150, 200, 0.4);
+transition: transform 0.15s;
+}
+.profile-avatar-circle:hover { transform: scale(1.08); }
+.profile-avatar-circle svg {
+width: 15px;
+height: 15px;
+fill: #ffffff;
+}
+
+.theme-toggle-btn {
+background: linear-gradient(180deg, #ff99cc 0%, #ff3385 100%);
+border: 2px outset #ffffff;
+border-radius: 3px;
+padding: 3px 10px;
+font-size: 11px;
+cursor: pointer;
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 4px;
+color: #fff;
+font-weight: bold;
+box-shadow: 2px 2px 0px rgba(0,0,0,0.2);
+transition: all 0.1s;
+}
+.theme-toggle-btn:active { border-style: inset; transform: translate(1px, 1px); }
+.game-content {
+display: flex;
+flex: 1;
+padding: 14px;
+gap: 14px;
+justify-content: space-between;
+align-items: stretch;
+background: radial-gradient(circle, #fff5f8 0%, #ffd6e7 60%, #ffb3d9 100%);
+position: relative;
+}
+.sparkle {
+position: absolute;
+pointer-events: none;
+font-size: 18px;
+animation: float 3s infinite ease-in-out alternate;
+}
+@keyframes float {
+0% { transform: translateY(0px) rotate(0deg); }
+100% { transform: translateY(-8px) rotate(10deg); }
+}
+.shape-item {
+position: absolute;
+pointer-events: none;
+z-index: 100;
+display: none;
+}
+@keyframes shapeFloat {
+0% { transform: translateY(0px) rotate(0deg) scale(1); }
+50% { transform: translateY(-10px) rotate(8deg) scale(1.03); }
+100% { transform: translateY(0px) rotate(0deg) scale(1); }
+}
+.item-info-overlay {
+position: absolute;
+top: 55%;
+left: 245px;
+transform: translateY(-50%);
+background: rgba(255, 105, 180, 0.3);
+border: 2px solid rgba(255, 255, 255, 0.85);
+box-shadow: 0 8px 25px rgba(255, 0, 127, 0.3);
+backdrop-filter: blur(8px);
+-webkit-backdrop-filter: blur(8px);
+padding: 14px 18px;
+border-radius: 10px;
+color: #d80064;
+font-family: 'NeoDunggeunmo', 'Galmuri9', monospace;
+font-size: 13px;
+line-height: 1.5;
+letter-spacing: 0px;
+min-width: 210px;
+max-width: 250px;
+z-index: 50;
+display: none;
+pointer-events: none;
+text-align: center;
+text-shadow: 1px 1px 0px rgba(255, 255, 255, 0.8);
+transition: all 0.2s ease;
+}
+
+/* 유행템(하늘색 창) 클릭 인터랙션 */
+.item-info-overlay.trend-active {
+background: rgba(0, 180, 255, 0.4);
+border: 2px solid #00d2ff;
+box-shadow: 0 0 25px rgba(0, 210, 255, 0.7), 0 8px 25px rgba(0, 150, 255, 0.4);
+color: #002277;
+animation: trendPulse 0.4s ease;
+}
+@keyframes trendPulse {
+0% { transform: translateY(-50%) scale(0.9); }
+50% { transform: translateY(-50%) scale(1.08); }
+100% { transform: translateY(-50%) scale(1); }
+}
+.trend-tag {
+display: inline-block;
+background: linear-gradient(90deg, #0058ee, #00c6ff, #ff007f);
+color: #ffffff;
+font-size: 12px;
+font-weight: 900;
+padding: 4px 10px;
+border-radius: 6px;
+margin-bottom: 6px;
+border: 1px solid #ffffff;
+text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.6);
+box-shadow: 0 3px 8px rgba(0, 88, 238, 0.4);
+letter-spacing: 0.5px;
+animation: trendShine 1.5s infinite alternate;
+}
+@keyframes trendShine {
+0% { filter: brightness(1); }
+100% { filter: brightness(1.25); }
+}
+
+.info-line {
+position: absolute;
+width: 2px;
+background: #ff007f;
+box-shadow: 0 0 5px #ff007f;
+z-index: 49;
+pointer-events: none;
+transform-origin: top left;
+display: none;
+}
+/* 좌측 패널 너비 설정 */
+.left-panel {
+width: 285px;
+display: flex;
+flex-direction: column;
+gap: 8px;
+z-index: 3;
+}
+.win-window {
+background: #ece9d8;
+border: 2px solid;
+border-color: #ffffff #808080 #808080 #ffffff;
+box-shadow: 3px 3px 0px rgba(0,0,0,0.3);
+padding: 2px;
+}
+.left-panel .win-window:first-child {
+transform: rotate(-1.2deg) translateY(-2px);
+z-index: 6;
+position: relative;
+}
+.win-titlebar {
+background: linear-gradient(90deg, #ff007f, #ff66cc);
+color: white;
+padding: 3px 6px;
+font-size: 11px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+font-weight: bold;
+}
+.win-buttons { display: flex; gap: 2px; }
+.win-btn {
+width: 14px;
+height: 14px;
+background: #ece9d8;
+border: 1px solid;
+border-color: #ffffff #808080 #808080 #ffffff;
+font-size: 9px;
+line-height: 12px;
+text-align: center;
+cursor: pointer;
+color: black;
+}
+.win-body {
+padding: 8px;
+background: #fff;
+border: 2px solid;
+border-color: #808080 #ffffff #ffffff #808080;
+}
+
+/* Part 1 소개 내용 */
+.p1-profile-body {
+font-size: 10.5px;
+line-height: 1.55;
+color: #333;
+word-break: keep-all;
+}
+.p1-profile-body h4 {
+color: #d81b60;
+font-size: 12px;
+margin-bottom: 5px;
+border-bottom: 1px dashed #ff66cc;
+padding-bottom: 2px;
+}
+
+/* Part 2 전용 프로필 카드 스타일 */
+.p2-profile-card {
+display: none;
+flex-direction: column;
+gap: 5px;
+font-family: 'Space Grotesk', sans-serif;
+padding: 4px;
+}
+.p2-profile-card h3 {
+font-size: 15px;
+color: #7b2cbf;
+font-weight: 700;
+margin-bottom: 4px;
+}
+.p2-profile-card .p2-info-row {
+font-size: 11.5px;
+color: #553366;
+line-height: 1.4;
+}
+.p2-profile-card .p2-info-row b {
+color: #240046;
+}
+
+/* BGM 플레이어 스타일 */
+.bgm-player {
+background: #ece9d8;
+border: 2px solid;
+border-color: #ffffff #808080 #808080 #ffffff;
+box-shadow: 2px 2px 0px rgba(0,0,0,0.25);
+padding: 2px;
+width: 82%;
+margin-top: -24px;
+margin-left: 28px;
+margin-right: -10px;
+z-index: 1;
+position: relative;
+transform: rotate(1.5deg);
+opacity: 0.98;
+}
+.bgm-player .win-titlebar {
+background: linear-gradient(90deg, #00b359, #33cc66);
+color: white;
+padding: 2px 4px;
+font-size: 9.5px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+font-weight: bold;
+}
+.bgm-player .win-buttons .win-btn {
+width: 11px;
+height: 11px;
+font-size: 7.5px;
+line-height: 9px;
+}
+.bgm-player .win-body {
+padding: 4px 6px;
+background: #fff;
+border: 2px solid;
+border-color: #808080 #ffffff #ffffff #808080;
+text-align: center;
+}
+.bgm-player .song-title {
+font-size: 9.5px;
+color: #008040;
+font-weight: bold;
+margin-bottom: 4px;
+}
+.bgm-player .controls {
+display: flex;
+justify-content: center;
+gap: 8px;
+color: #333;
+font-size: 8.5px;
+cursor: pointer;
+}
+.center-panel {
+flex: 1;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: flex-end;
+position: relative;
+padding-bottom: 12px;
+}
+.character-canvas {
+position: relative;
+width: 270px;
+height: 480px;
+z-index: 2;
+}
+#base-character, .clothing-layer {
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+object-fit: contain;
+image-rendering: pixelated;
+}
+
+#layer-hair { z-index: 7; transform-origin: center top; pointer-events: none !important; }
+#layer-makeup { z-index: 6; transform-origin: center top; pointer-events: none !important; }
+
+#layer-top { z-index: 2; }
+#layer-bottom { z-index: 3; }
+#layer-shoes { z-index: 4; }
+#layer-acc { z-index: 5; }
+
+.clothing-layer {
+cursor: grab;
+transform-origin: center center;
+pointer-events: auto !important;
+}
+.clothing-layer:active {
+cursor: grabbing;
+}
+
+#dynamicLayersContainer {
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+pointer-events: none;
+z-index: 20;
+}
+#dynamicLayersContainer .clothing-layer {
+pointer-events: auto;
+cursor: grab;
+position: absolute;
+}
+#dynamicLayersContainer .clothing-layer:active {
+cursor: grabbing;
+}
+
+img:not([src]), img[src=""], img[src="about:blank"] { display: none !important; }
+
+.pedestal {
+width: 250px;
+height: 75px;
+background: linear-gradient(180deg, #ff007f 0%, #c71585 100%);
+border-radius: 120px / 35px;
+margin-top: -30px;
+margin-bottom: 10px;
+z-index: 1;
+border: 3px solid #ff99cc;
+box-shadow: 0 10px 20px rgba(255, 0, 127, 0.4), inset 0 2px 5px rgba(255, 255, 255, 0.7);
+}
+
+/* 말풍선 */
+.speech-bubble {
+position: absolute;
+top: 10px;
+left: 10px;
+background: linear-gradient(180deg, #ffffff 0%, #fff2f8 100%);
+border: 2px solid #ff007f;
+border-radius: 18px;
+padding: 10px 14px;
+font-size: 11.5px;
+color: #333;
+box-shadow: 0 4px 12px rgba(255, 0, 127, 0.25), 3px 3px 0px #ff99cc;
+z-index: 25;
+line-height: 1.6;
+display: flex;
+flex-direction: column;
+gap: 3px;
+}
+.speech-bubble::after {
+content: '';
+position: absolute;
+bottom: -8px;
+left: 24px;
+border-width: 8px 8px 0;
+border-style: solid;
+border-color: #ff007f transparent;
+display: block;
+width: 0;
+}
+.speech-bubble::before {
+content: '';
+position: absolute;
+bottom: -5px;
+left: 25px;
+border-width: 6px 6px 0;
+border-style: solid;
+border-color: #fff2f8 transparent;
+display: block;
+width: 0;
+z-index: 1;
+}
+
+.action-badge {
+display: inline-block;
+padding: 1px 7px;
+font-size: 11px;
+font-weight: 900;
+border-radius: 6px;
+box-shadow: 1px 1px 2px rgba(0,0,0,0.25);
+margin-left: 2px;
+letter-spacing: 0.5px;
+}
+.badge-click {
+background: linear-gradient(180deg, #ffff55 0%, #ffcc00 100%);
+color: #b30059;
+border: 1px solid #e6b800;
+text-shadow: 0 0 1px #fff;
+}
+.badge-drag {
+background: linear-gradient(180deg, #ff66b2 0%, #ff007f 100%);
+color: #ffffff;
+border: 1px solid #cc0066;
+text-shadow: 1px 1px 1px rgba(0,0,0,0.3);
+}
+
+.right-panel {
+width: 325px;
+display: flex;
+flex-direction: column;
+gap: 8px;
+z-index: 3;
+}
+.category-tabs {
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+gap: 4px;
+background: #ece9d8;
+padding: 4px;
+border: 2px solid;
+border-color: #ffffff #808080 #808080 #ffffff;
+box-shadow: 2px 2px 0px rgba(0,0,0,0.2);
+}
+.category-btn {
+background: linear-gradient(180deg, #ffffff 0%, #ece9d8 100%);
+border: 2px outset #ffffff;
+padding: 6px 2px;
+cursor: pointer;
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 3px;
+font-size: 11px;
+color: #333;
+font-weight: bold;
+font-family: inherit;
+}
+.category-btn:hover, .category-btn.active {
+background: linear-gradient(180deg, #ff66aa 0%, #ff007f 100%);
+color: #ffffff;
+border: 2px inset #ff99cc;
+}
+.category-btn .icon { font-size: 16px; height: 20px; display: flex; align-items: center; justify-content: center; }
+.category-btn .icon svg { fill: currentColor; width: auto; height: 100%; }
+.item-grid-container {
+flex: 1;
+background: #ece9d8;
+border: 2px solid;
+border-color: #808080 #ffffff #ffffff #808080;
+padding: 8px;
+overflow-y: auto;
+max-height: 420px;
+}
+.clothing-win-box {
+background: #ece9d8;
+border: 2px solid;
+border-color: #ffffff #808080 #808080 #ffffff;
+box-shadow: 2px 2px 0px rgba(0,0,0,0.2);
+cursor: grab;
+transition: transform 0.1s;
+display: flex;
+flex-direction: column;
+position: relative;
+}
+.clothing-win-box:active { cursor: grabbing; border-color: #808080 #ffffff #ffffff #808080; }
+.clothing-win-box:hover { transform: scale(1.02); }
+.clothing-win-box.in-use {
+opacity: 0.55;
+cursor: not-allowed;
+filter: grayscale(0.6);
+}
+.clothing-win-box .win-titlebar {
+font-size: 10px;
+padding: 2px 4px;
+background: linear-gradient(90deg, #ff007f, #ff66cc);
+}
+.clothing-win-box.blue-win .win-titlebar {
+background: linear-gradient(90deg, #33ccff, #99ddff);
+}
+.clothing-win-box .win-buttons .win-btn {
+pointer-events: auto !important;
+cursor: pointer;
+}
+.clothing-win-box .win-body {
+padding: 6px;
+height: 95px;
+display: flex;
+justify-content: center;
+align-items: center;
+background: #ffffff;
+border: 1px solid #808080;
+margin: 2px;
+}
+.clothing-win-box img {
+width: auto;
+height: 100%;
+max-height: 70px;
+object-fit: contain;
+image-rendering: pixelated;
+pointer-events: none;
+}
+.clothing-win-box img.wardrobe-tops { max-height: 80px; }
+.clothing-win-box img.wardrobe-bottoms { max-height: 85px; }
+
+/* 핫팬츠 및 테니스 스커트 */
+.clothing-win-box img[alt="TENNIS SKIRT"],
+.clothing-win-box img[alt="SHORTS"] {
+  max-height: 62px;
+}
+
+.clothing-win-box img.wardrobe-shoes { max-height: 60px; }
+.clothing-win-box img[alt="BIG FRAME SUNGLASSES"] { max-height: 38px; }
+.clothing-win-box img[alt="RIMLESS GLASSES"] { max-height: 32px; }
+.clothing-win-box img[alt="RING EARRINGS"] { max-height: 52px; }
+.clothing-win-box img[alt="NEWSBOY CAP"] { max-height: 58px; }
+.clothing-win-box img[alt="COLOR STOCKINGS"] { max-height: 84px; }
+
+.remove-card-box {
+grid-column: span 2;
+background: linear-gradient(180deg, #ff4d88 0%, #d8004f 100%);
+color: white;
+border: 2px outset #ff99cc;
+padding: 6px;
+text-align: center;
+cursor: pointer;
+font-weight: bold;
+font-size: 11px;
+box-shadow: 2px 2px 0px rgba(0,0,0,0.3);
+font-family: inherit;
+margin-bottom: 6px;
+}
+.remove-card-box:active { border-style: inset; transform: translate(1px, 1px); }
+.item-grid {
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 10px;
+flex-grow: 1;
+overflow-y: auto;
+}
+
+/* =========================================================
+[PART 2: 맥북 스타일 크롬 창 + 3D 볼록한 몽글몽글 젤리 아이템 감성]
+========================================================= */
+body.dark-mode {
+background-color: #ffbfe0;
+background-image: radial-gradient(rgba(255, 255, 255, 0.7) 22%, transparent 22%);
+background-size: 20px 20px;
+color: #5a3a5f;
+font-family: 'Space Grotesk', sans-serif;
+}
+
+.dark-mode .crt-overlay,
+.dark-mode .part1-deco,
+.dark-mode .p1-retro-logo,
+.dark-mode .deco-window-1,
+.dark-mode .deco-window-2,
+.dark-mode .bgm-player, .dark-mode .sparkle { display: none !important; }
+
+.dark-mode .browser-window {
+width: 1080px;
+height: 680px;
+background-color: #fffaf6;
+border-radius: 20px;
+box-shadow: 0 20px 60px rgba(220, 140, 200, 0.45);
+border: 3px solid #ffbfe0;
+}
+.dark-mode .browser-header {
+background: linear-gradient(135deg, #ffc7e8 0%, #e2c0ff 100%);
+padding: 4px 8px 2px 8px;
+display: flex;
+flex-direction: column;
+gap: 4px;
+border-bottom: 2px solid #f4dbff;
+}
+.dark-mode .tab-bar { display: flex; align-items: center; gap: 8px; justify-content: flex-start; text-shadow: none; }
+.dark-mode .window-dots { display: flex; gap: 6px; }
+
+.dark-mode .dot {
+width: 13px;
+height: 13px;
+border-radius: 50%;
+border: none;
+box-shadow: inset 0 -1px 2px rgba(0,0,0,0.25), 0 1px 2px rgba(0,0,0,0.15);
+cursor: pointer;
+display: flex;
+justify-content: center;
+align-items: center;
+font-weight: bold;
+font-size: 7px;
+color: transparent;
+}
+.dark-mode .dot-red { background: #ff5f56 !important; }
+.dark-mode .dot-yellow { background: #ffbd2e !important; }
+.dark-mode .dot-green { background: #27c93f !important; }
+.dark-mode .dot-red:hover::before { content: '✕'; color: #660000; }
+.dark-mode .dot-yellow:hover::before { content: '—'; color: #7a5200; line-height: 6px; }
+.dark-mode .dot-green:hover::before { content: '⛶'; color: #004d1a; font-size: 6px; }
+
+.dark-mode .tab {
+display: flex;
+background-color: #ffffff;
+padding: 2px 12px;
+border-radius: 10px 10px 0 0;
+font-size: 11px;
+color: #7a4d8c;
+font-weight: 600;
+align-items: center;
+gap: 5px;
+border: 2px solid #ecd5ff;
+border-bottom: none;
+font-family: 'Space Grotesk', sans-serif;
+}
+.dark-mode .address-bar-container {
+background: linear-gradient(135deg, #ffc7e8 0%, #e2c0ff 100%);
+padding: 3px 6px;
+display: flex;
+align-items: center;
+gap: 14px;
+margin: 0 -8px -2px -8px;
+border-top: 1px solid #f4dbff;
+border-left: none;
+border-right: none;
+}
+.dark-mode .address-bar {
+background-color: #ffffff;
+border-radius: 18px;
+border: 1.5px solid #ecd5ff;
+color: #7a4d8c;
+box-shadow: 0 2px 8px rgba(200, 150, 220, 0.2);
+padding: 3px 12px;
+}
+.dark-mode .address-bar input { color: #7a4d8c; background: transparent; font-family: 'Space Grotesk', sans-serif; font-size: 11px; }
+
+.dark-mode .star-btn { color: #555; }
+.dark-mode .profile-avatar-circle {
+background: linear-gradient(135deg, #00b4d8 0%, #0077b6 100%);
+border: 1.5px solid #ffffff;
+box-shadow: 0 2px 6px rgba(0, 180, 216, 0.4);
+}
+.dark-mode .more-dots-btn span { background: #5a3a5f; }
+
+.dark-mode .p1-toolbar-btns { display: none !important; }
+.dark-mode .p2-action-group { display: flex !important; }
+
+.dark-mode .theme-toggle-btn {
+background: radial-gradient(circle at 32% 26%, #ffffff 0%, #fde4ff 22%, #e5b8ff 55%, #c88aff 100%);
+color: #581d87;
+border: 2px solid #ffffff;
+border-radius: 24px;
+box-shadow:
+0 4px 12px rgba(170, 90, 230, 0.4),
+inset 0 3px 5px rgba(255,255,255,0.9),
+inset 0 -5px 8px rgba(140, 50, 200, 0.25);
+font-family: 'Space Grotesk', sans-serif;
+font-weight: 800;
+position: relative;
+overflow: hidden;
+}
+.dark-mode .theme-toggle-btn::before {
+content: '';
+position: absolute;
+top: 10%; left: 12%;
+width: 36%; height: 40%;
+background: rgba(255,255,255,0.95);
+border-radius: 50%;
+filter: blur(2px);
+transform: rotate(-25deg);
+pointer-events: none;
+}
+
+.dark-mode .game-content {
+padding: 16px;
+gap: 14px;
+background: radial-gradient(circle at 50% 40%, #ffffff 0%, #ffe9f6 45%, #ffd4ec 80%, #f6cfff 100%);
+position: relative;
+}
+
+.dark-mode .left-panel,
+.dark-mode .right-panel,
+.dark-mode .left-panel .win-window:first-child,
+.dark-mode .left-panel .win-window:nth-child(2) {
+transform: none !important;
+}
+
+.dark-mode .left-panel { width: 285px; }
+.dark-mode .right-panel { width: 325px; }
+
+/* Part 2 소개 창 */
+.dark-mode .left-panel .win-window:first-child {
+background: #ffffff;
+border: 2px solid #e9d1ff;
+box-shadow: 0 6px 16px rgba(200, 140, 220, 0.3);
+border-radius: 14px;
+}
+.dark-mode .left-panel .win-window:first-child .win-titlebar {
+background: linear-gradient(90deg, #d6b3ff, #ffb3e6);
+color: #552277;
+}
+.dark-mode .p1-profile-body { display: none; }
+.dark-mode .p2-profile-card { display: flex; }
+
+.dark-mode .speech-bubble {
+background: linear-gradient(135deg, #ffe0f0, #eed7ff);
+color: #652a78;
+border: 2px solid #f2d4ff;
+box-shadow: 0 4px 12px rgba(200, 140, 220, 0.3);
+border-radius: 16px;
+font-weight: bold;
+font-family: 'Space Grotesk', sans-serif;
+}
+.dark-mode .speech-bubble::after { border-top-color: #eed7ff; }
+
+.dark-mode .pedestal {
+width: 250px;
+height: 75px;
+background: radial-gradient(ellipse at 50% 25%, #ffffff 0%, #ffcbe8 40%, #f3b6ff 75%, #d896ff 100%);
+border: 3px solid #ffffff;
+box-shadow:
+0 6px 0 #f9b8e6,
+0 12px 0 #ea9ee0,
+0 18px 0 #da86d5,
+0 26px 28px rgba(180, 90, 200, 0.45);
+border-radius: 120px / 35px;
+margin-top: -30px;
+margin-bottom: 12px;
+}
+
+.dark-mode .category-tabs {
+background: rgba(255, 255, 255, 0.85);
+border: 2px solid #f2d4ff;
+box-shadow: 0 4px 12px rgba(200, 140, 220, 0.2);
+border-radius: 16px;
+padding: 5px;
+gap: 5px;
+}
+.dark-mode .category-btn {
+background: radial-gradient(circle at 32% 26%, #ffffff 0%, #f9edff 20%, #e9d5ff 55%, #d8baff 100%);
+color: #6a3d7a;
+border: 1px solid #ffffff;
+border-radius: 12px;
+box-shadow:
+0 3px 8px rgba(180, 130, 220, 0.25),
+inset 0 2px 4px rgba(255,255,255,0.9);
+font-family: 'Space Grotesk', sans-serif;
+}
+.dark-mode .category-btn.active {
+background: radial-gradient(circle at 32% 26%, #ffffff 0%, #fff2dc 20%, #ffdfad 55%, #ffc785 100%);
+color: #8c5310;
+box-shadow: 0 3px 8px rgba(230, 160, 90, 0.3), inset 0 2px 4px rgba(255,255,255,0.95);
+}
+
+.dark-mode .item-grid-container {
+background: rgba(255, 255, 255, 0.7);
+border: 2px solid #f2d4ff;
+box-shadow: 0 6px 16px rgba(200, 140, 220, 0.2);
+border-radius: 16px;
+padding: 10px;
+max-height: 420px;
+backdrop-filter: blur(4px);
+}
+
+/* Part 2 아이템 창: 테두리 없이 3D 볼록한 몽글몽글 젤리 입체 효과 */
+.dark-mode .clothing-win-box {
+border-radius: 20px;
+border: none !important;
+background: radial-gradient(circle at 35% 25%, #ffffff 0%, #fcecf6 55%, #f2d4ee 100%);
+box-shadow:
+  0 8px 20px rgba(210, 140, 220, 0.3),
+  inset 0 3px 6px rgba(255, 255, 255, 0.95),
+  inset 0 -4px 8px rgba(200, 100, 180, 0.15);
+overflow: hidden;
+transition: all 0.25s ease;
+}
+.dark-mode .clothing-win-box:hover {
+transform: translateY(-3px) scale(1.03);
+box-shadow:
+  0 12px 26px rgba(200, 110, 210, 0.4),
+  inset 0 4px 8px rgba(255, 255, 255, 1),
+  inset 0 -5px 10px rgba(200, 100, 180, 0.2);
+}
+.dark-mode .clothing-win-box .win-titlebar {
+background: transparent !important;
+border-bottom: none !important;
+color: #8b439c;
+font-family: 'Space Grotesk', sans-serif;
+font-size: 10px;
+font-weight: 700;
+padding: 6px 8px;
+}
+.dark-mode .clothing-win-box .win-body {
+background: transparent !important;
+border: none !important;
+height: 95px;
+padding: 4px;
+}
+
+.dark-mode .clothing-win-box:nth-child(4n+1) {
+background: radial-gradient(circle at 35% 25%, #ffffff 0%, #ffe6f2 50%, #f6c8e3 100%);
+}
+.dark-mode .clothing-win-box:nth-child(4n+2) {
+background: radial-gradient(circle at 35% 25%, #ffffff 0%, #f3e6ff 50%, #dcc2ff 100%);
+}
+.dark-mode .clothing-win-box:nth-child(4n+3) {
+background: radial-gradient(circle at 35% 25%, #ffffff 0%, #e1faf2 50%, #b2f0df 100%);
+}
+.dark-mode .clothing-win-box:nth-child(4n+4) {
+background: radial-gradient(circle at 35% 25%, #ffffff 0%, #fff4dc 50%, #ffdeab 100%);
+}
+
+.dark-mode .remove-card-box {
+background: radial-gradient(circle at 30% 22%, #ffffff 0%, #ffe2ef 25%, #ffb1d3 60%, #ff8db9 100%);
+color: #8c2957;
+border: 2px solid #ffffff;
+border-radius: 18px;
+box-shadow: 0 6px 14px rgba(220, 100, 160, 0.35);
+font-family: 'Space Grotesk', sans-serif;
+letter-spacing: 1px;
+margin-bottom: 8px;
+}
+
+/* Part 2 아바타 크기 */
+.dark-mode #base-character {
+transform: scale(1.38) translateY(12px);
+image-rendering: auto;
+}
+
+/* Part 2 전용 레퍼런스 오각형 둥근 젤리 별 데코레이션 */
+.part2-decorations {
+display: none;
+position: absolute;
+top: 0; left: 0; width: 100%; height: 100%;
+pointer-events: none;
+z-index: 12;
+}
+.dark-mode .part2-decorations {
+display: block;
+}
+.p2-star {
+position: absolute;
+filter: drop-shadow(0 8px 16px rgba(220, 130, 200, 0.35));
+animation: p2Float 4.5s infinite ease-in-out alternate;
+}
+@keyframes p2Float {
+0% { transform: translateY(0px) rotate(0deg); }
+100% { transform: translateY(-10px) rotate(6deg) scale(1.04); }
+}
+
+.dark-mode .item-info-overlay {
+background: rgba(245, 220, 255, 0.4);
+border: 2px solid rgba(255, 255, 255, 0.9);
+color: #6a2a7e;
+box-shadow: 0 10px 30px rgba(190, 120, 220, 0.35);
+backdrop-filter: blur(10px);
+border-radius: 20px;
+}
+</style>
+<style>
+@font-face {
+font-family: 'Sandoll Gothic Neo1';
+src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_20-07@1.0/Sandoll-GothicNeo1-Regular.woff') format('woff');
+font-weight: normal;
+font-style: normal;
+}
+.dark-mode .profile-card-content { font-family: 'Sandoll Gothic Neo1', sans-serif; }
+.dark-mode .profile-card-content h4 { font-size: 15px; color: #8c53a3; letter-spacing: 0.5px; font-weight: 600; text-shadow: 0 0 5px rgba(255, 105, 180, 0.5); }
+.dark-mode .profile-card-content p { font-size: 12px; color: #7a5d9c; }
+
+/* 뷰티 꾸미기 창 */
+.beauty-tool-window {
+margin-top: 18px;
+border: 2px solid #ff99cc;
+box-shadow: 3px 3px 0px rgba(0,0,0,0.3), 0 0 10px rgba(255, 133, 192, 0.35);
+position: relative;
+}
+.beauty-tool-window .win-titlebar {
+background: linear-gradient(90deg, #ff85c0, #dda0dd, #ffb6c1, #ff85c0);
+background-size: 300% 300%;
+color: #ffffff;
+text-shadow: 1px 1px 1px rgba(179, 0, 89, 0.6);
+animation: beautyTitleGlow 4s linear infinite;
+}
+@keyframes beautyTitleGlow {
+0% { background-position: 0% 50%; }
+50% { background-position: 100% 50%; }
+100% { background-position: 0% 50%; }
+}
+.beauty-badge {
+background: #ffff66;
+color: #b30059;
+font-size: 8.5px;
+font-weight: 900;
+padding: 1px 4px;
+border-radius: 2px;
+margin-left: 4px;
+box-shadow: 1px 1px 0px rgba(0,0,0,0.3);
+letter-spacing: 0px;
+text-shadow: none;
+}
+.beauty-tool-container { display: flex; flex-direction: column; gap: 6px; }
+.beauty-category-tabs {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 3px;
+background: #ecdcd9;
+padding: 3px;
+border: 1px inset #fff;
+}
+.beauty-tab-btn {
+background: linear-gradient(180deg, #ffffff 0%, #f7edf2 100%);
+border: 2px outset #ffffff;
+font-size: 10.5px;
+font-weight: bold;
+padding: 5px 2px;
+cursor: pointer;
+text-align: center;
+display: flex;
+align-items: center;
+justify-content: center;
+color: #553344;
+transition: all 0.1s ease;
+font-family: inherit;
+}
+.beauty-tab-btn:hover {
+background: #fff;
+color: #ff007f;
+}
+.beauty-tab-btn.active {
+background: linear-gradient(180deg, #ff66b2 0%, #e60073 100%);
+border: 2px inset #ffb3d9;
+color: #ffffff;
+text-shadow: 1px 1px 1px rgba(0,0,0,0.5);
+}
+.beauty-options-panel {
+display: flex;
+gap: 6px;
+flex-wrap: wrap;
+padding: 8px 6px;
+min-height: 42px;
+align-items: center;
+background: #fff8fb;
+border: 2px inset #d9b3c7;
+}
+.beauty-reset-btn {
+background: #ece9d8;
+border: 2px outset #ffffff;
+box-shadow: 1px 1px 0px rgba(0,0,0,0.2);
+font-size: 9px;
+font-weight: bold;
+padding: 4px 6px;
+cursor: pointer;
+color: #b30059;
+margin-left: auto;
+font-family: inherit;
+}
+.beauty-reset-btn:active {
+border: 2px inset #808080;
+transform: translate(1px, 1px);
+}
+.custom-btn {
+width: 22px;
+height: 22px;
+border-radius: 50%;
+border: 2px solid #fff;
+box-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+cursor: pointer;
+transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.custom-btn:hover {
+transform: scale(1.22);
+box-shadow: 0 0 6px #ff66b2;
+}
+</style>
+</head>
+<body>
+
+<div class="crt-overlay"></div>
+<div class="p1-retro-logo">LANEIGE girl</div>
+
+<!-- 왼쪽 하단 젤리슈즈 감성 메모장 창 -->
+<div class="deco-window-1" id="decoWindow1">
+<div class="title">
+<span>jellyshoes_mood.txt</span>
+<span>▲ ✕</span>
+</div>
+<div class="body">
+비가 오면... 난 젤리슈즈를 신는ㄷr...<br>
+젖는 것을 두려워하지 않는 건...<br>
+내 눈물에 투명한 고무 신발이 익숙해졌기 때문일까...?<br>
+반짝이는 펄이 살짝 들어간 신발을 신고 웅덩이를 밟을 때마다...<br>
+내 안의 슬픔도 함께 튀어 나간다...
+</div>
+</div>
+
+<!-- 우측 상단 줄이어폰 감성 메모장 창 -->
+<div class="deco-window-2" id="decoWindow2">
+<div class="title">
+<span>earphone_mood.txt</span>
+<span>▲ ✕</span>
+</div>
+<div class="body">
+๐ㅔꙕ팟을 잃네မㅓયૃ 뻔㉭Ł 경험을 ࿁ㅕ㉣ㅓ번 ṑトヱ しビ 후 줄๐ㅣøł폰을 샀⊂ㅏ.<br>
+ㅇㅔꙕ팟࿁ㅔ 익숙ぁĦ져 불편할 줄 알았는㉢ㅔ ユ냥 휴㈂H폰⊙ㅔ 둘둘 감㉧ㅏ ⊂ㅏᏞㅣ면 돼ᨈㅓ ꖶ<b></b>ㅣ౽ㅕ 편했⊂ㅏ.
+</div>
+</div>
+
+<!-- 메인 브라우저 창 -->
+<div class="browser-window" id="browserWindow">
+<!-- 1. 브라우저 헤더 -->
+<div class="browser-header">
+<div class="tab-bar">
+<div class="window-dots">
+<div class="dot dot-red" onclick="triggerCloseWindow()" title="창 닫기"></div>
+<div class="dot dot-yellow" onclick="minimizeWindow()" title="최소화"></div>
+<div class="dot dot-green" onclick="maximizeWindow()" title="최대화"></div>
+</div>
+<div class="tab">
+<span>archiving trends.com</span>
+<span class="tab-close" onclick="triggerCloseWindow()">✕</span>
+</div>
+</div>
+
+<div class="address-bar-container">
+<div class="address-bar">
+🔍 <input type="text" id="addressInput" value="http://www.part2-is-the-new-part1.com" readonly>
+<!-- 즐겨찾기 별 버튼 -->
+<div class="star-btn" id="starBtn" onclick="toggleStar(this)" title="즐겨찾기 추가/해제">
+<svg class="jelly-star-svg" width="22" height="22" viewBox="0 0 100 100">
+<defs>
+<radialGradient id="starGlassGrad" cx="40%" cy="35%" r="65%">
+<stop offset="0%" stop-color="#ffffff"/>
+<stop offset="40%" stop-color="#ffe6f2"/>
+<stop offset="80%" stop-color="#ffb8de"/>
+<stop offset="100%" stop-color="#ff7eb9"/>
+</radialGradient>
+<radialGradient id="starPinkGrad" cx="35%" cy="30%" r="70%">
+<stop offset="0%" stop-color="#fff0f5"/>
+<stop offset="30%" stop-color="#ffb8de"/>
+<stop offset="70%" stop-color="#f28bbb"/>
+<stop offset="100%" stop-color="#d6498b"/>
+</radialGradient>
+</defs>
+<path class="star-outer" d="M50 7 C55 27, 65 30, 86 36 C70 49, 68 59, 74 81 C55 70, 45 70, 26 81 C32 59, 30 49, 14 36 C35 30, 45 27, 50 7 Z"/>
+<path class="star-inner" d="M50 17 C54 31, 61 33, 76 38 C65 47, 63 54, 68 70 C54 62, 46 62, 32 70 C37 54, 35 47, 24 38 C39 33, 46 31, 50 17 Z"/>
+</svg>
+</div>
+</div>
+
+<!-- Part 1 전용 툴바 버튼 (점 3개 메뉴, 흰색 막대기 제거) -->
+<div class="p1-toolbar-btns">
+<div class="more-dots-btn" title="설정">
+<span></span>
+<span></span>
+<span></span>
+</div>
+</div>
+
+<!-- Part 2 전용 액션 -->
+<div class="p2-action-group">
+<div class="profile-avatar-circle" title="ANYA Profile">
+<svg viewBox="0 0 24 24">
+<path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+</svg>
+</div>
+<div class="more-dots-btn" title="설정">
+<span></span>
+<span></span>
+<span></span>
+</div>
+</div>
+</div>
+</div>
+
+<!-- 2. 게임 메인 콘텐츠 -->
+<div class="game-content">
+
+<!-- Part 2 전용 오각형 둥근 젤리 별 데코레이션 -->
+<div class="part2-decorations">
+<div class="p2-star" style="top: 15px; left: 240px; animation-delay: 0s;">
+<svg width="78" height="78" viewBox="0 0 100 100">
+<path d="M50 7 C55 27, 65 30, 86 36 C70 49, 68 59, 74 81 C55 70, 45 70, 26 81 C32 59, 30 49, 14 36 C35 30, 45 27, 50 7 Z" fill="url(#jellyGlassOuter)" stroke="#ffffff" stroke-width="2.5" filter="url(#starGlowSoft)"/>
+<path d="M50 17 C54 31, 61 33, 76 38 C65 47, 63 54, 68 70 C54 62, 46 62, 32 70 C37 54, 35 47, 24 38 C39 33, 46 31, 50 17 Z" fill="url(#jellyPinkInner)"/>
+<ellipse cx="44" cy="25" rx="5.5" ry="3" fill="#ffffff" opacity="0.85" transform="rotate(-20 44 25)"/>
+<ellipse cx="28" cy="45" rx="3.5" ry="2" fill="#ffffff" opacity="0.7" transform="rotate(-50 28 45)"/>
+</svg>
+</div>
+
+<div class="p2-star" style="top: 55px; right: 300px; animation-delay: 1.2s;">
+<svg width="52" height="52" viewBox="0 0 100 100">
+<path d="M50 7 C55 27, 65 30, 86 36 C70 49, 68 59, 74 81 C55 70, 45 70, 26 81 C32 59, 30 49, 14 36 C35 30, 45 27, 50 7 Z" fill="url(#jellyGlassOuter)" stroke="#ffffff" stroke-width="2.5"/>
+<path d="M50 17 C54 31, 61 33, 76 38 C65 47, 63 54, 68 70 C54 62, 46 62, 32 70 C37 54, 35 47, 24 38 C39 33, 46 31, 50 17 Z" fill="url(#jellyPinkInner)"/>
+<ellipse cx="44" cy="25" rx="4.5" ry="2.5" fill="#ffffff" opacity="0.85" transform="rotate(-20 44 25)"/>
+</svg>
+</div>
+
+<div class="p2-star" style="top: 210px; left: 245px; animation-delay: 2.1s;">
+<svg width="40" height="40" viewBox="0 0 100 100">
+<path d="M50 7 C55 27, 65 30, 86 36 C70 49, 68 59, 74 81 C55 70, 45 70, 26 81 C32 59, 30 49, 14 36 C35 30, 45 27, 50 7 Z" fill="url(#jellyGlassOuter)" stroke="#ffffff" stroke-width="2.5"/>
+<path d="M50 17 C54 31, 61 33, 76 38 C65 47, 63 54, 68 70 C54 62, 46 62, 32 70 C37 54, 35 47, 24 38 C39 33, 46 31, 50 17 Z" fill="url(#jellyPinkInner)"/>
+</svg>
+</div>
+
+<div class="p2-star" style="bottom: 140px; right: 310px; animation-delay: 2.8s;">
+<svg width="44" height="44" viewBox="0 0 100 100">
+<path d="M50 7 C55 27, 65 30, 86 36 C70 49, 68 59, 74 81 C55 70, 45 70, 26 81 C32 59, 30 49, 14 36 C35 30, 45 27, 50 7 Z" fill="url(#jellyGlassOuter)" stroke="#ffffff" stroke-width="2.5"/>
+<path d="M50 17 C54 31, 61 33, 76 38 C65 47, 63 54, 68 70 C54 62, 46 62, 32 70 C37 54, 35 47, 24 38 C39 33, 46 31, 50 17 Z" fill="url(#jellyPinkInner)"/>
+<ellipse cx="44" cy="25" rx="4" ry="2" fill="#ffffff" opacity="0.85" transform="rotate(-20 44 25)"/>
+</svg>
+</div>
+
+<div class="p2-star" style="bottom: 60px; left: 220px; animation-delay: 1.5s;">
+<svg width="48" height="48" viewBox="0 0 100 100">
+<path d="M50 7 C55 27, 65 30, 86 36 C70 49, 68 59, 74 81 C55 70, 45 70, 26 81 C32 59, 30 49, 14 36 C35 30, 45 27, 50 7 Z" fill="url(#jellyGlassOuter)" stroke="#ffffff" stroke-width="2.5"/>
+<path d="M50 17 C54 31, 61 33, 76 38 C65 47, 63 54, 68 70 C54 62, 46 62, 32 70 C37 54, 35 47, 24 38 C39 33, 46 31, 50 17 Z" fill="url(#jellyPinkInner)"/>
+</svg>
+</div>
+</div>
+
+<div class="part1-deco" style="top: 25px; left: 240px; animation-delay: 0s;">
+<svg width="38" height="38" viewBox="0 0 100 100">
+<defs>
+<radialGradient id="heartIn1" cx="35%" cy="30%" r="65%">
+<stop offset="0%" stop-color="#ffffff"/>
+<stop offset="30%" stop-color="#ff99cc"/>
+<stop offset="75%" stop-color="#ff1493"/>
+<stop offset="100%" stop-color="#b30059"/>
+</radialGradient>
+</defs>
+<path d="M 50,88 C 20,65 5,45 5,28 C 5,12 18,3 32,3 C 41,3 47,8 50,15 C 53,8 59,3 68,3 C 82,3 95,12 95,28 C 95,45 80,65 50,88 Z" fill="url(#heartIn1)"/>
+<ellipse cx="32" cy="20" rx="9" ry="4.5" fill="#ffffff" opacity="0.7" transform="rotate(-30 32 20)"/>
+</svg>
+</div>
+
+<div class="part1-deco" style="top: 15px; right: 330px; animation-delay: 2s;">
+<svg width="46" height="46" viewBox="0 0 100 100">
+<path d="M 50,88 C 20,65 5,45 5,28 C 5,12 18,3 32,3 C 41,3 47,8 50,15 C 53,8 59,3 68,3 C 82,3 95,12 95,28 C 95,45 80,65 50,88 Z" fill="url(#heartIn1)"/>
+<ellipse cx="32" cy="20" rx="9" ry="4.5" fill="#ffffff" opacity="0.7" transform="rotate(-30 32 20)"/>
+</svg>
+</div>
+
+<div class="sparkle" style="top: 100px; left: 250px;">
+<svg width="24" height="24" viewBox="0 0 100 100">
+<defs>
+<radialGradient id="y2kStarGradient" cx="40%" cy="40%" r="60%">
+<stop offset="0%" stop-color="white" />
+<stop offset="100%" stop-color="#FFD700" />
+</radialGradient>
+</defs>
+<path d="M50 0 C60 40, 40 60, 0 50 C40 40, 60 60, 50 100 C40 60, 60 40, 100 50 C60 40, 40 60, 50 0 Z" fill="url(#y2kStarGradient)" stroke="#F0C000" stroke-width="3"/>
+</svg>
+</div>
+<span class="sparkle" style="bottom: 40px; left: 245px;">💖</span>
+
+<div class="shape-item" style="top: 12px; left: 215px;">
+<svg width="100" height="45" viewBox="0 0 100 45">
+<ellipse cx="50" cy="22" rx="46" ry="18" fill="none" stroke="#3366ff" stroke-width="1.8" transform="rotate(-10 50 22)"/>
+</svg>
+</div>
+
+<!-- 정보 오버레이 -->
+<div class="item-info-overlay" id="itemOverlay">
+<div id="overlayTrendTag" class="trend-tag" style="display: none;">★ 2000년대 유행템 ★</div>
+<div id="overlayCode" style="font-size: 11px; opacity: 0.8; margin-bottom: 2px;">#0494832</div>
+<div id="overlayName" style="font-weight: bold; font-size: 14px; margin-bottom: 4px;">HEADSET</div>
+<div id="overlayDesc" style="font-size: 11px; color: #555; line-height: 1.3;"></div>
+</div>
+
+<div class="info-line" id="infoLine"></div>
+
+<!-- [좌측 패널] -->
+<div class="left-panel">
+<div class="win-window">
+<div class="win-titlebar" id="profileTitlebar">
+<span id="profileTitleText">페이지_소개.txt</span>
+<div class="win-buttons">
+<div class="win-btn">_</div>
+<div class="win-btn">✕</div>
+</div>
+</div>
+<div class="win-body">
+<div class="p1-profile-body">
+<h4><b style="color: #ff007f;">Part 2 is the New Part 1</b></h4>
+<p>
+ㅎŁ 번 スıㄴr간 유행은 정말 끝난 걸ㄲト?<br>
+10년 전의 패션๐ㅣ ㄷrᨈㅣ 돌ටㅏ왔ㄷr.<br>
+익숙ṑト스ıㅁビ Ꙕ딘フГ 달ㄹr진 모습으로.<br>
+우ય는 ユ 변호r오토 ユ ㅇビનાᨈㅓ 만난 두 H의 ๐ㅣ࿁ㅑᥐㅣ를 ᥐㅣ록했ㄷr.
+</p>
+</div>
+<div class="p2-profile-card">
+<h3>ANYA (25)</h3>
+<div class="p2-info-row"><b>SIGN:</b> Taurus ♉</div>
+<div class="p2-info-row"><b>STYLE:</b> Y2K Cyber Pop</div>
+<div class="p2-info-row"><b>LIKES:</b> Lemonade, Chunky Boots, Pink</div>
+</div>
+</div>
+</div>
+
+<!-- BGM 플레이어 -->
+<div class="bgm-player">
+<div class="win-titlebar">
+<span>BGM_Player.exe</span>
+<div class="win-buttons">
+<div class="win-btn">_</div>
+<div class="win-btn">✕</div>
+</div>
+</div>
+<div class="win-body">
+<div class="song-title">Kara - Pretty Girl</div>
+<div class="controls">
+<span>◀◀</span>
+<span>❚❚</span>
+<span>▶▶</span>
+</div>
+</div>
+</div>
+
+<!-- 뷰티 꾸미기 창 -->
+<div class="win-window beauty-tool-window">
+<div class="win-titlebar">
+<span>뷰티_꾸미기.exe <span class="beauty-badge">CUSTOM</span></span>
+<div class="win-buttons">
+<div class="win-btn">_</div>
+<div class="win-btn">✕</div>
+</div>
+</div>
+<div class="win-body" style="padding: 6px;">
+<div class="beauty-tool-container">
+<div class="beauty-category-tabs">
+<button class="beauty-tab-btn active" onclick="switchBeautyTab('hairs', this)">헤어</button>
+<button class="beauty-tab-btn" onclick="switchBeautyTab('skins', this)">피부색</button>
+<button class="beauty-tab-btn" onclick="switchBeautyTab('makeups', this)">메이크업</button>
+</div>
+<div class="beauty-options-panel" id="beautyOptionsPanel">
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- [중앙 패널] -->
+<div class="center-panel">
+<div class="speech-bubble">
+<div>궁금한 아이템은 <span class="action-badge badge-click">CLICK!</span></div>
+<div>입어보고 싶다면 <span class="action-badge badge-drag">DRAG!</span></div>
+</div>
+<div class="character-canvas" id="characterCanvas" style="position: relative;">
+<!-- 파트1 아바타 아래로 살짝 내림 (top 및 transform 조정) -->
+<img id="base-character" src="p1-avatar.png" alt="Part 1 캐릭터 베이스" style="top: 18px;">
+<img id="layer-hair" class="clothing-layer" alt="" style="left:0; top:18px;">
+<img id="layer-makeup" class="clothing-layer" alt="" style="left:0; top:18px;">
+<img id="layer-top" class="clothing-layer" alt="" style="left:0; top:18px;">
+<img id="layer-bottom" class="clothing-layer" alt="" style="left:0; top:18px;">
+<img id="layer-shoes" class="clothing-layer" alt="" style="left:0; top:18px;">
+<img id="layer-acc" class="clothing-layer" alt="" style="left:0; top:18px;">
+
+<div id="dynamicLayersContainer" style="top: 18px; position: absolute; width: 100%; height: 100%;"></div>
+</div>
+<div class="pedestal"></div>
+</div>
+
+<!-- [우측 패널] -->
+<div class="right-panel">
+<div class="category-tabs">
+<button class="category-btn active" onclick="showCategory('tops', this)">
+<span class="icon">
+<svg viewBox="0 0 100 85"><path d="M 30,5 C 38,15 62,15 70,5 L 98,28 C 94,36 86,42 78,40 L 78,80 C 78,83 75,85 70,85 L 30,85 C 25,85 22,83 22,80 L 22,40 C 14,42 6,36 2,28 Z"/></svg>
+</span>
+</button>
+<button class="category-btn" onclick="showCategory('bottoms', this)">
+<span class="icon">
+<svg viewBox="0 0 100 85"><path d="M 10,5 L 90,5 C 93,5 98,20 95,75 C 93,82 78,85 55,80 L 50,45 L 45,80 C 22,85 7,82 5,75 C 2,20 7,5 10,5 Z"/></svg>
+</span>
+</button>
+<button class="category-btn" onclick="showCategory('shoes', this)" style="padding: 6px 0;">
+<span class="icon">
+<svg viewBox="10 0 85 100"><path d="M25 8C15 19 8 32 11 48c2 11 8 25 9.2 38.5.3 1.2 1.8 1.2 2.1 0 1.2-18 5-31.5 9.7-37.5 4.5 1 9.5 12 12.5 23 3 11 10 20 23.5 19 14-1 22-7 27-7-9-7-22-13-28-15-12-5-19-16-27-35C33 18 28 10 25 8z"/></svg>
+</span>
+</button>
+<button class="category-btn" onclick="showCategory('acc', this)">
+<span class="icon">
+<svg viewBox="0 0 100 48">
+<path d="M 12,18 C 30,16 42,18 47,20 C 48.5,21.5 51.5,21.5 53,20 C 58,18 70,16 88,18 C 86,28 82,42 68,42 C 54,42 52,34 50,28 C 48,34 46,42 32,42 C 18,42 14,28 12,18 Z"/>
+</svg>
+</span>
+</button>
+</div>
+
+<div class="item-grid-container">
+<div id="item-grid" class="item-grid">
+</div>
+</div>
+
+<div class="remove-card-box" onclick="resetAllItems()">RESET ALL</div>
+<button class="theme-toggle-btn" onclick="toggleTheme()" id="themeBtn" style="width: 100%; padding: 12px; font-size: 15px; font-weight: 800; letter-spacing: 1px; justify-content: center; margin-top: 2px;">
+<span id="themeText" style="font-size: 16px;">Part. 1</span>
+</button>
+</div>
+</div>
+</div>
+
+<script>
+let currentZIndex = 50;
+const usedItemIds = new Set();
+let currentCategory = 'tops';
+
+function toggleStar(starElem) {
+  starElem.classList.toggle('starred');
+}
+
+const wardrobeData = {
+tops: [
+{ id: 'LINGERIE', code: '#0102938', codeName: 'LINGERIE', name: '란제리룩', image: 'p1-lingerie.png', blueWin: true, koreanDesc: '고ト감ㅎŁ ㅍr격, ⊂よ⊂よㅎŁ ㅈr신감의 상징.' },
+{ id: 'NUPTSE', code: '#0102931', codeName: 'NUPTSE', name: '눕시 패딩', image: 'p1-northface.png' },
+{ id: 'PINK CROP SHIRT', code: '#0102932', codeName: 'PINK CROP SHIRT', name: '핑크 크롭 셔츠', image: 'p1-pink crop top.png' },
+{ id: 'FIELD JACKET', code: '#0102933', codeName: 'FIELD JACKET', name: '야상 점퍼', image: 'p1-field jacket.png' },
+{ id: 'PINK STRIPED TOP', code: '#0102934', codeName: 'PINK STRIPED TOP', name: '핑크 스트라이프 탑', image: 'p1-pink striped top.png' },
+{ id: 'ADIDAS JERSEY', code: '#0102935', codeName: 'ADIDAS JERSEY', name: '아디다스 져지', image: 'p1-adidas jacket.png' },
+{ id: 'BABY T-SHIRT', code: '#0102937', codeName: 'BABY T-SHIRT', name: '베이비 티셔츠', image: 'p1-baby t-shirt.png' },
+{ id: 'WHITE T-SHIRT', code: '#0102936', codeName: 'WHITE T-SHIRT', name: '기본 긴팔', image: 'p1-white t-shirt.png' }
+],
+bottoms: [
+{ id: 'SHORTS', code: '#0203844', codeName: 'SHORTS', name: '핫팬츠', image: 'p1-shorts.png' },
+{ id: 'CAPRI DENIM', code: '#0203847', codeName: 'CAPRI DENIM', name: '데님 카프리 팬츠', image: 'p1-capri.jean.png', blueWin: true, koreanDesc: '⋌ㅔ련된 도ᨈㅣㄴㅕ의 로일ય 필수템.' },
+{ id: 'CAPRI BROWN', code: '#0203848', codeName: 'CAPRI BROWN', name: '브라운 카프리 팬츠', image: 'p1-capri brown.png', blueWin: true, koreanDesc: '⋌ㅔ련된 도ᨈㅣㄴㅕ의 로일ય 필수템.' },
+{ id: 'SUSPENDERS', code: '#0203842', codeName: 'SUSPENDERS', name: '멜빵 바지', image: 'p1-suspenders.png' },
+{ id: 'COLOR SKINNY JEANS', code: '#0203843', codeName: 'COLOR SKINNY JEANS', name: '컬러 스키니진', image: 'p1-color skinny jean.png' },
+{ id: 'LOW-RISE', code: '#0203846', codeName: 'LOW-RISE', name: '로우라이즈 팬츠', image: 'p1-lowrise.png', blueWin: true, koreanDesc: '골ㅂĿના 걸친 speed아슬아슬 멋짐.' },
+{ id: 'TENNIS SKIRT', code: '#0203845', codeName: 'TENNIS SKIRT', name: '테니스 스커트', image: 'p1-tennis skirt.png' }
+],
+shoes: [
+{ id: 'JELLY SHOES', code: '#0304761', codeName: 'JELLY SHOES', name: '젤리슈즈', image: 'p1-jellyshoes.png', blueWin: true, koreanDesc: '말ㄹ6말ㄹ6 통통 튀는 ࿁ㅕ름의 추억' },
+{ id: 'MARY JANE', code: '#0304762', codeName: 'MARY JANE', name: '메리제인 슈즈', image: 'p1-maryjane.png', blueWin: true, koreanDesc: '소ㄴㅕ 감성 듬뿍, ⋌トㄹ6스સ운 발끝.' },
+{ id: 'ADIDAS SUPERSTAR', code: '#0304763', codeName: 'ADIDAS SUPERSTAR', name: '아디다스 슈퍼스타', image: 'p1-adidas superstar.png' },
+{ id: 'HEELYS', code: '#0304751', codeName: 'HEELYS', name: '힐리스', image: 'p1-heelys.png' },
+{ id: 'STILETTO HEEL', code: '#0304752', codeName: 'STILETTO HEEL', name: '뾰족 구두', image: 'p1-stiletto heel.png' },
+{ id: 'PLATFORM FLIP-FLOP', code: '#0304754', codeName: 'PLATFORM FLIP-FLOP', name: '통굽 쪼리', image: 'p1-platform flip-flop.png' }
+],
+acc: [
+{ id: 'BIG FRAME SUNGLASSES', code: '#0494831', codeName: 'BIG FRAME SUNGLASSES', name: '빅프레임 선글라스', image: 'p1-bigframesunglasses.png' },
+{ id: 'HEADSET', code: '#0494832', codeName: 'HEADSET', name: '헤드셋', image: 'p1-headset.png' },
+{ id: 'RIMLESS GLASSES', code: '#0494833', codeName: 'RIMLESS GLASSES', name: '무테 안경', image: 'p1-rimless glasses.png', blueWin: true, koreanDesc: 'スı적인 분위ᥐㅣ를 완성ṑト는 ロド법.' },
+{ id: 'RING EARRINGS', code: '#0494834', codeName: 'RING EARRINGS', name: '링 귀걸이', image: 'p1-ring earrings.png' },
+{ id: 'COLOR STOCKINGS', code: '#0494834', codeName: 'COLOR STOCKINGS', name: '컬러 스타킹', image: 'p1-color stockings.png' },
+{ id: 'NEWSBOY CAP', code: '#0494835', codeName: 'NEWSBOY CAP', name: '뉴스보이 캡', image: 'p1-newsboy cap.png' },
+],
+skins: [
+{ id: 'skin1', color: '#fbeee1', filter: 'brightness(1.05) sepia(0.1)' },
+{ id: 'skin2', color: '#f3d4be', filter: 'brightness(1) sepia(0.2)' },
+{ id: 'skin3', color: '#e4b99f', filter: 'brightness(0.95) sepia(0.3)' },
+{ id: 'skin4', color: '#d0a183', filter: 'brightness(0.85) sepia(0.4)' },
+{ id: 'skin5', color: '#a17057', filter: 'brightness(0.75) sepia(0.5)' }
+],
+hairs: [
+{ id: 'black', name: '블랙', color: '#222222', image: 'black.png' },
+{ id: 'brown', name: '브라운', color: '#5c4033', image: 'brown.png' },
+{ id: 'redbrown', name: '레드 브라운', color: '#7a2e2e', image: 'red brown.png' },
+{ id: 'pink', name: '핑크', color: '#f5b5c4', image: 'pink.png' },
+{ id: 'deeppink', name: '딥핑크', color: '#a86576', image: 'deep pink.png' },
+{ id: 'deepbeige', name: '딥베이지', color: '#8c7365', image: 'milk brown.png' },
+{ id: 'beige', name: '베이지', color: '#d1c2b4', image: 'beige.png' },
+{ id: 'blonde', name: '블론드', color: '#e6d2b5', image: 'blond.png' }
+],
+makeups: [
+{ id: 'blue-core', codeName: 'BLUE CORE', name: '블루 코어', image: 'p1-blue.png', color: '#3366ff' },
+{ id: 'green-core', codeName: 'GREEN CORE', name: '그린 코어', image: 'p1-green.png', color: '#00cc66' },
+{ id: 'pink-core', codeName: 'PINK CORE', name: '핑크 코어', image: 'p1-pink.png', color: '#ff66cc' },
+{ id: 'smoky', codeName: 'SMOKY', name: '스모키', image: 'p1-smoky.png', color: '#555555' }
+]
+};
+
+let overlayTimeout;
+
+function showCategory(category, btnElement) {
+currentCategory = category;
+document.querySelectorAll('.category-btn').forEach(btn => btn.classList.remove('active'));
+if(btnElement) btnElement.classList.add('active');
+
+const grid = document.getElementById('item-grid');
+grid.innerHTML = '';
+
+wardrobeData[category].forEach(item => {
+const box = document.createElement('div');
+const isUsed = usedItemIds.has(item.id);
+let boxClasses = item.blueWin ? 'clothing-win-box blue-win' : 'clothing-win-box';
+if (isUsed) boxClasses += ' in-use';
+box.className = boxClasses;
+box.id = `wardrobe-box-${item.id}`;
+box.setAttribute('draggable', isUsed ? 'false' : 'true');
+
+box.innerHTML = `
+<div class="win-titlebar">
+<span>${item.codeName}.exe</span>
+<div class="win-buttons">
+<div class="win-btn" onclick="event.stopPropagation(); removeDynamicItemById('${item.id}');">✕</div>
+</div>
+</div>
+<div class="win-body">
+<img src="${item.image}" alt="${item.codeName}" class="wardrobe-${category}">
+</div>
+`;
+
+box.onclick = (e) => {
+e.stopPropagation();
+showItemInfo(category, item);
+};
+
+box.ondragstart = (e) => {
+if (usedItemIds.has(item.id)) {
+e.preventDefault();
+return;
+}
+e.dataTransfer.setData('text/plain', JSON.stringify({ category, item }));
+};
+
+grid.appendChild(box);
+});
+}
+
+function showItemInfo(category, item) {
+const overlay = document.getElementById('itemOverlay');
+const overlayCode = document.getElementById('overlayCode');
+const overlayName = document.getElementById('overlayName');
+const overlayDesc = document.getElementById('overlayDesc');
+const overlayTrendTag = document.getElementById('overlayTrendTag');
+
+overlayCode.innerText = item.code || '';
+overlayName.innerText = item.name ? `${item.name} (${item.codeName})` : item.codeName;
+
+if (item.blueWin) {
+overlay.classList.add('trend-active');
+overlayTrendTag.style.display = 'inline-block';
+} else {
+overlay.classList.remove('trend-active');
+overlayTrendTag.style.display = 'none';
+}
+
+if (item.koreanDesc) {
+overlayDesc.innerText = item.koreanDesc;
+overlayDesc.style.display = 'block';
+} else {
+overlayDesc.innerText = '';
+overlayDesc.style.display = 'none';
+}
+
+overlay.style.display = 'block';
+
+clearTimeout(overlayTimeout);
+overlayTimeout = setTimeout(() => {
+overlay.style.display = 'none';
+document.getElementById('infoLine').style.display = 'none';
+overlay.classList.remove('trend-active');
+}, 2800);
+
+drawInfoLine(category);
+}
+
+function switchBeautyTab(category, btnElement) {
+document.querySelectorAll('.beauty-tab-btn').forEach(btn => btn.classList.remove('active'));
+if(btnElement) btnElement.classList.add('active');
+
+const panel = document.getElementById('beautyOptionsPanel');
+panel.innerHTML = '';
+
+if (wardrobeData[category] && wardrobeData[category].length > 0) {
+wardrobeData[category].forEach(item => {
+const btn = document.createElement('button');
+btn.className = 'custom-btn';
+btn.style.background = item.color || '#fff';
+btn.title = item.name || item.id || category;
+btn.onclick = () => applyCustom(category, item);
+panel.appendChild(btn);
+});
+
+const resetBtn = document.createElement('button');
+resetBtn.className = 'beauty-reset-btn';
+resetBtn.innerText = '초기화';
+if (category === 'skins') {
+resetBtn.onclick = () => applyCustom('skins', wardrobeData.skins[0]);
+} else if (category === 'hairs') {
+resetBtn.onclick = () => applyCustom('hairs', wardrobeData.hairs[0]);
+} else if (category === 'makeups') {
+resetBtn.onclick = () => {
+const makeupLayer = document.getElementById('layer-makeup');
+if (makeupLayer) {
+makeupLayer.removeAttribute('src');
+makeupLayer.style.display = 'none';
+}
+};
+}
+panel.appendChild(resetBtn);
+}
+}
+
+function applyCustom(category, item) {
+const isDarkMode = document.body.classList.contains('dark-mode');
+
+if (category === 'skins') {
+const baseCharacter = document.getElementById('base-character');
+baseCharacter.style.filter = item.filter;
+} else if (category === 'hairs') {
+const layer = document.getElementById('layer-hair');
+if (layer) {
+if (isDarkMode) {
+layer.removeAttribute('src');
+layer.style.display = 'none';
+return;
+}
+layer.src = item.image;
+layer.style.display = 'block';
+if (item.id === 'black') {
+Object.assign(layer.style, { transform: 'scale(0.32) translateY(-74.3px) translateX(1px)' });
+} else {
+Object.assign(layer.style, { transform: 'scale(0.32) translateY(-70.3px) translateX(1.6px)' });
+}
+}
+} else if (category === 'makeups') {
+const layer = document.getElementById('layer-makeup');
+if (layer) {
+if (isDarkMode) {
+layer.removeAttribute('src');
+layer.style.display = 'none';
+return;
+}
+layer.src = item.image;
+layer.style.display = 'block';
+Object.assign(layer.style, { transform: 'scale(0.32) translateY(-78px) translateX(1.65px)' });
+}
+}
+}
+
+function removeDynamicItemById(itemId) {
+const target = document.getElementById(`placed-item-${itemId}`);
+if (target) target.remove();
+usedItemIds.delete(itemId);
+const wardrobeBox = document.getElementById(`wardrobe-box-${itemId}`);
+if (wardrobeBox) {
+wardrobeBox.classList.remove('in-use');
+wardrobeBox.setAttribute('draggable', 'true');
+}
+}
+
+function resetAllItems() {
+document.getElementById('dynamicLayersContainer').innerHTML = '';
+usedItemIds.clear();
+document.querySelectorAll('.clothing-win-box').forEach(box => {
+box.classList.remove('in-use');
+box.setAttribute('draggable', 'true');
+});
+const makeupLayer = document.getElementById('layer-makeup');
+if (makeupLayer) {
+makeupLayer.removeAttribute('src');
+makeupLayer.style.display = 'none';
+}
+currentZIndex = 50;
+const isDarkMode = document.body.classList.contains('dark-mode');
+if (!isDarkMode && wardrobeData.hairs.length > 0) applyCustom('hairs', wardrobeData.hairs[0]);
+if (wardrobeData.skins.length > 0) applyCustom('skins', wardrobeData.skins[0]);
+document.getElementById('itemOverlay').style.display = 'none';
+document.getElementById('infoLine').style.display = 'none';
+}
+
+function drawInfoLine(category) {
+const line = document.getElementById('infoLine');
+const overlay = document.getElementById('itemOverlay');
+const character = document.getElementById('base-character');
+
+const startPoints = {
+'tops': { x: character.offsetLeft + 100, y: character.offsetTop + 150 },
+'bottoms': { x: character.offsetLeft + 100, y: character.offsetTop + 240 },
+'shoes': { x: character.offsetLeft + 100, y: character.offsetTop + 450 },
+'acc': { x: character.offsetLeft + 100, y: character.offsetTop + 80 }
+};
+const start = startPoints[category] || startPoints['acc'];
+const end = { x: overlay.offsetLeft + overlay.offsetWidth / 2, y: overlay.offsetTop + overlay.offsetHeight / 2 };
+
+const dx = end.x - start.x;
+const dy = end.y - start.y;
+const length = Math.sqrt(dx * dx + dy * dy);
+const angle = Math.atan2(dy, dx) * 180 / Math.PI;
+
+line.style.width = `${length}px`;
+line.style.transform = `translate(${start.x}px, ${start.y}px) rotate(${angle}deg)`;
+line.style.display = 'block';
+}
+
+// 캔버스 드롭 이벤트
+const characterCanvas = document.getElementById('characterCanvas');
+characterCanvas.ondragover = (e) => {
+e.preventDefault();
+};
+characterCanvas.ondrop = (e) => {
+e.preventDefault();
+const rawData = e.dataTransfer.getData('text/plain');
+if (!rawData) return;
+
+try {
+const { category, item } = JSON.parse(rawData);
+if (category === 'hairs' || category === 'makeups') {
+applyCustom(category, item);
+return;
+}
+
+if (usedItemIds.has(item.id)) return;
+
+const canvasRect = characterCanvas.getBoundingClientRect();
+const newLayer = document.createElement('img');
+newLayer.src = item.image;
+newLayer.className = 'clothing-layer';
+newLayer.id = `placed-item-${item.id}`;
+newLayer.title = "클릭: 맨 앞으로 가져오기";
+
+const styles = {
+'NUPTSE': { scale: 0.62 },
+'PINK CROP SHIRT': { scale: 0.48 },
+'FIELD JACKET': { scale: 0.6 },
+'PINK STRIPED TOP': { scale: 0.6 },
+'ADIDAS JERSEY': { scale: 0.6 },
+'WHITE T-SHIRT': { scale: 0.58 },
+'BABY T-SHIRT': { scale: 0.51 },
+'LINGERIE': { scale: 0.32 },
+'LOW-RISE': { scale: 1.0 },
+'CAPRI DENIM': { scale: 0.48 },
+'CAPRI BROWN': { scale: 0.48 },
+'SUSPENDERS': { scale: 0.75 },
+'COLOR SKINNY JEANS': { scale: 0.54 },
+'SHORTS': { scale: 0.48 },
+'TENNIS SKIRT': { scale: 0.54 },
+'JELLY SHOES': { scale: 0.32 },
+'MARY JANE': { scale: 0.32 },
+'ADIDAS SUPERSTAR': { scale: 0.35 },
+'HEELYS': { scale: 0.4 },
+'STILETTO HEEL': { scale: 0.34 },
+'PLATFORM FLIP-FLOP': { scale: 0.4 },
+'BIG FRAME SUNGLASSES': { scale: 0.25 },
+'HEADSET': { scale: 0.3 },
+'RIMLESS GLASSES': { scale: 0.25 },
+'RING EARRINGS': { scale: 0.3 },
+'COLOR STOCKINGS': { scale: 0.6 },
+'NEWSBOY CAP': { scale: 0.35 }
+};
+
+const itemStyle = styles[item.codeName] || { scale: 0.5 };
+const scaleVal = itemStyle.scale;
+
+const dropX = (e.clientX - canvasRect.left) - (canvasRect.width / 2);
+const dropY = (e.clientY - canvasRect.top) - (canvasRect.height / 2);
+
+newLayer.style.position = 'absolute';
+newLayer.style.left = `${dropX}px`;
+newLayer.style.top = `${dropY}px`;
+newLayer.style.zIndex = ++currentZIndex;
+newLayer.style.transform = `scale(${scaleVal})`;
+newLayer.style.transformOrigin = 'center center';
+
+newLayer.onmousedown = (downEvent) => {
+downEvent.preventDefault();
+newLayer.style.zIndex = ++currentZIndex;
+showItemInfo(category, item);
+
+let startX = downEvent.clientX;
+let startY = downEvent.clientY;
+let initialLeft = parseFloat(newLayer.style.left || '0');
+let initialTop = parseFloat(newLayer.style.top || '0');
+
+function onDragMove(moveEvent) {
+const dx = moveEvent.clientX - startX;
+const dy = moveEvent.clientY - startY;
+newLayer.style.left = `${initialLeft + dx}px`;
+newLayer.style.top = `${initialTop + dy}px`;
+}
+function onDragEnd() {
+document.removeEventListener('mousemove', onDragMove);
+document.removeEventListener('mouseup', onDragEnd);
+}
+document.addEventListener('mousemove', onDragMove);
+document.addEventListener('mouseup', onDragEnd);
+};
+
+document.getElementById('dynamicLayersContainer').appendChild(newLayer);
+
+usedItemIds.add(item.id);
+const wardrobeBox = document.getElementById(`wardrobe-box-${item.id}`);
+if (wardrobeBox) {
+wardrobeBox.classList.add('in-use');
+wardrobeBox.setAttribute('draggable', 'false');
+}
+
+showItemInfo(category, item);
+} catch (err) { console.error(err); }
+};
+
+const win = document.getElementById('browserWindow');
+function triggerCloseWindow() {
+if (win.classList.contains('closing')) return;
+win.classList.add('closing');
+setTimeout(() => {
+win.classList.remove('closing');
+}, 1000);
+}
+
+function minimizeWindow() { win.classList.toggle('minimized'); }
+function maximizeWindow() { win.classList.maximizeWindow?.() || win.classList.toggle('maximized'); }
+
+function toggleTheme() {
+const body = document.body;
+const themeText = document.getElementById('themeText');
+const addressInput = document.getElementById('addressInput');
+const baseCharacter = document.getElementById('base-character');
+const profileTitleText = document.getElementById('profileTitleText');
+const isDarkMode = body.classList.toggle('dark-mode');
+
+document.querySelectorAll('.clothing-layer').forEach(layer => {
+layer.removeAttribute('src');
+layer.style.display = 'none';
+});
+document.getElementById('dynamicLayersContainer').innerHTML = '';
+usedItemIds.clear();
+
+setTimeout(() => {
+if (isDarkMode) {
+themeText.innerText = 'Part. 2';
+addressInput.value = 'www.part2-is-the-new-part1.com';
+baseCharacter.src = 'p2-avatar.png';
+baseCharacter.alt = 'Part 2 캐릭터 베이스';
+profileTitleText.innerText = 'ANYA_Profile.exe';
+const hairLayer = document.getElementById('layer-hair');
+if (hairLayer) {
+hairLayer.removeAttribute('src');
+hairLayer.style.display = 'none';
+}
+} else {
+themeText.innerText = 'Part. 1';
+addressInput.value = 'http://www.cyworld.com/anya_y2k_room';
+baseCharacter.src = 'p1-avatar.png';
+baseCharacter.alt = 'Part 1 캐릭터 베이스';
+profileTitleText.innerText = '페이지_소개.txt';
+if (wardrobeData.hairs.length > 0) {
+applyCustom('hairs', wardrobeData.hairs[0]);
+}
+}
+showCategory('tops', document.querySelector('.category-btn:nth-child(1)'));
+}, 50);
+}
+
+window.onload = () => {
+showCategory('tops', document.querySelector('.category-btn:nth-child(1)'));
+switchBeautyTab('hairs', document.querySelector('.beauty-tab-btn'));
+if (wardrobeData.hairs.length > 0) applyCustom('hairs', wardrobeData.hairs[0]);
+if (wardrobeData.skins.length > 0) applyCustom('skins', wardrobeData.skins[0]);
+};
+</script>
+</body>
+</html>

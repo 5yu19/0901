@@ -21,7 +21,8 @@ body {
 display: flex;
 justify-content: center;
 align-items: center;
-min-height: 100vh;
+width: 100vw;
+height: 100vh;
 background-color: #ff3385;
 background-image:
 radial-gradient(#80edd0 26%, transparent 26%),
@@ -30,15 +31,27 @@ radial-gradient(#ffb3da 26%, transparent 26%);
 background-size: 52px 52px;
 background-position: 0 0, 26px 26px, 26px 0;
 font-family: 'NeoDunggeunmo', 'Galmuri9', monospace;
-padding: 20px;
 color: #222;
 position: relative;
 transition: all 0.4s ease;
 overflow: hidden;
 }
+
+/* 화면을 꽉 채우도록 조정한 스케일러 래퍼 (기준: 1160x730) */
+#app-scaler {
+width: 1160px;
+height: 730px;
+position: relative;
+flex-shrink: 0;
+display: flex;
+justify-content: center;
+align-items: center;
+transform-origin: center center;
+}
+
 /* CRT 모니터 스캔라인 효과 */
 .crt-overlay {
-position: fixed;
+position: absolute;
 top: 0; left: 0; width: 100%; height: 100%;
 background:
 linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.15) 50%),
@@ -61,10 +74,10 @@ animation: part1Float 4s infinite ease-in-out;
 }
 .p1-retro-logo {
 position: absolute;
-bottom: 25px;
-right: 35px;
+bottom: 20px;
+right: 25px;
 font-family: 'Brush Script MT', 'Comic Sans MS', cursive, sans-serif;
-font-size: 32px;
+font-size: 30px;
 color: #ffffff;
 text-shadow: 2px 2px 0px #b30059;
 transform: rotate(-8deg);
@@ -93,20 +106,20 @@ pointer-events: none;
 }
 .browser-window.closed { display: none !important; }
 .browser-window.minimized { height: 42px !important; overflow: hidden; }
-.browser-window.maximized { width: 98vw !important; height: 95vh !important; border-radius: 6px; }
+.browser-window.maximized { width: 98% !important; height: 95% !important; border-radius: 6px; }
 
 /* 젤리슈즈 창 (왼쪽 하단) */
 .deco-window-1 {
 position: absolute;
-bottom: 25px;
-left: 30px;
-width: 280px;
+bottom: 12px;
+left: 15px;
+width: 250px;
 background: #ece9d8;
 border: 2px solid #ffffff;
 border-right: 2px solid #404040;
 border-bottom: 2px solid #404040;
 box-shadow: 4px 4px 0px rgba(0,0,0,0.3);
-font-size: 11px;
+font-size: 10.5px;
 z-index: 30;
 transform: rotate(-2deg);
 }
@@ -120,25 +133,25 @@ display: flex;
 justify-content: space-between;
 }
 .deco-window-1 .body, .deco-window-2 .body {
-padding: 10px;
+padding: 8px;
 text-align: left;
 color: #333;
-line-height: 1.5;
-font-size: 11px;
+line-height: 1.45;
+font-size: 10.5px;
 }
 
 /* 줄이어폰 창 (우측 상단) */
 .deco-window-2 {
 position: absolute;
-top: 25px;
-right: 30px;
-width: 280px;
+top: 15px;
+right: 15px;
+width: 250px;
 background: #ece9d8;
 border: 2px solid #ffffff;
 border-right: 2px solid #404040;
 border-bottom: 2px solid #404040;
 box-shadow: 4px 4px 0px rgba(0,0,0,0.3);
-font-size: 11px;
+font-size: 10.5px;
 z-index: 5;
 transform: rotate(2.5deg);
 }
@@ -254,7 +267,6 @@ gap: 14px;
 padding-right: 4px;
 }
 
-/* 공통 점 3개 메뉴 버튼 */
 .more-dots-btn {
 display: flex;
 flex-direction: column;
@@ -272,13 +284,11 @@ border-radius: 50%;
 display: block;
 }
 
-/* Part 1 전용 액션 */
 .p1-toolbar-btns {
 display: flex;
 align-items: center;
 }
 
-/* Part 2 전용 액션 */
 .p2-action-group {
 display: none;
 align-items: center;
@@ -379,7 +389,6 @@ text-shadow: 1px 1px 0px rgba(255, 255, 255, 0.8);
 transition: all 0.2s ease;
 }
 
-/* 유행템(하늘색 창) 클릭 인터랙션 */
 .item-info-overlay.trend-active {
 background: rgba(0, 180, 255, 0.4);
 border: 2px solid #00d2ff;
@@ -422,7 +431,6 @@ pointer-events: none;
 transform-origin: top left;
 display: none;
 }
-/* 좌측 패널 너비 설정 */
 .left-panel {
 width: 285px;
 display: flex;
@@ -472,7 +480,6 @@ border: 2px solid;
 border-color: #808080 #ffffff #ffffff #808080;
 }
 
-/* Part 1 소개 내용 */
 .p1-profile-body {
 font-size: 10.5px;
 line-height: 1.55;
@@ -487,7 +494,6 @@ border-bottom: 1px dashed #ff66cc;
 padding-bottom: 2px;
 }
 
-/* Part 2 전용 프로필 카드 스타일 */
 .p2-profile-card {
 display: none;
 flex-direction: column;
@@ -510,7 +516,6 @@ line-height: 1.4;
 color: #240046;
 }
 
-/* BGM 플레이어 스타일 */
 .bgm-player {
 background: #ece9d8;
 border: 2px solid;
@@ -637,7 +642,6 @@ border: 3px solid #ff99cc;
 box-shadow: 0 10px 20px rgba(255, 0, 127, 0.4), inset 0 2px 5px rgba(255, 255, 255, 0.7);
 }
 
-/* 말풍선 */
 .speech-bubble {
 position: absolute;
 top: 10px;
@@ -800,7 +804,6 @@ pointer-events: none;
 .clothing-win-box img.wardrobe-tops { max-height: 80px; }
 .clothing-win-box img.wardrobe-bottoms { max-height: 85px; }
 
-/* 핫팬츠 및 테니스 스커트 */
 .clothing-win-box img[alt="TENNIS SKIRT"],
 .clothing-win-box img[alt="SHORTS"] {
   max-height: 62px;
@@ -812,6 +815,7 @@ pointer-events: none;
 .clothing-win-box img[alt="RING EARRINGS"] { max-height: 52px; }
 .clothing-win-box img[alt="NEWSBOY CAP"] { max-height: 58px; }
 .clothing-win-box img[alt="COLOR STOCKINGS"] { max-height: 84px; }
+.clothing-win-box img[alt="EARPHONES"] { max-height: 82px; }
 
 .remove-card-box {
 grid-column: span 2;
@@ -983,7 +987,6 @@ transform: none !important;
 .dark-mode .left-panel { width: 285px; }
 .dark-mode .right-panel { width: 325px; }
 
-/* Part 2 소개 창 */
 .dark-mode .left-panel .win-window:first-child {
 background: #ffffff;
 border: 2px solid #e9d1ff;
@@ -1057,7 +1060,6 @@ max-height: 420px;
 backdrop-filter: blur(4px);
 }
 
-/* Part 2 아이템 창: 테두리 없이 3D 볼록한 몽글몽글 젤리 입체 효과 */
 .dark-mode .clothing-win-box {
 border-radius: 20px;
 border: none !important;
@@ -1116,13 +1118,11 @@ letter-spacing: 1px;
 margin-bottom: 8px;
 }
 
-/* Part 2 아바타 크기 */
 .dark-mode #base-character {
 transform: scale(1.38) translateY(12px);
 image-rendering: auto;
 }
 
-/* Part 2 전용 레퍼런스 오각형 둥근 젤리 별 데코레이션 */
 .part2-decorations {
 display: none;
 position: absolute;
@@ -1271,6 +1271,9 @@ box-shadow: 0 0 6px #ff66b2;
 </head>
 <body>
 
+<!-- 화면 자동 반응형 스케일 래퍼 시작 (1160x730) -->
+<div id="app-scaler">
+
 <div class="crt-overlay"></div>
 <div class="p1-retro-logo">LANEIGE girl</div>
 
@@ -1320,7 +1323,6 @@ box-shadow: 0 0 6px #ff66b2;
 <div class="address-bar-container">
 <div class="address-bar">
 🔍 <input type="text" id="addressInput" value="http://www.part2-is-the-new-part1.com" readonly>
-<!-- 즐겨찾기 별 버튼 -->
 <div class="star-btn" id="starBtn" onclick="toggleStar(this)" title="즐겨찾기 추가/해제">
 <svg class="jelly-star-svg" width="22" height="22" viewBox="0 0 100 100">
 <defs>
@@ -1343,7 +1345,6 @@ box-shadow: 0 0 6px #ff66b2;
 </div>
 </div>
 
-<!-- Part 1 전용 툴바 버튼 (점 3개 메뉴, 흰색 막대기 제거) -->
 <div class="p1-toolbar-btns">
 <div class="more-dots-btn" title="설정">
 <span></span>
@@ -1352,7 +1353,6 @@ box-shadow: 0 0 6px #ff66b2;
 </div>
 </div>
 
-<!-- Part 2 전용 액션 -->
 <div class="p2-action-group">
 <div class="profile-avatar-circle" title="ANYA Profile">
 <svg viewBox="0 0 24 24">
@@ -1371,7 +1371,6 @@ box-shadow: 0 0 6px #ff66b2;
 <!-- 2. 게임 메인 콘텐츠 -->
 <div class="game-content">
 
-<!-- Part 2 전용 오각형 둥근 젤리 별 데코레이션 -->
 <div class="part2-decorations">
 <div class="p2-star" style="top: 15px; left: 240px; animation-delay: 0s;">
 <svg width="78" height="78" viewBox="0 0 100 100">
@@ -1481,7 +1480,7 @@ box-shadow: 0 0 6px #ff66b2;
 ㅎŁ 번 スıㄴr간 유행은 정말 끝난 걸ㄲト?<br>
 10년 전의 패션๐ㅣ ㄷrᨈㅣ 돌ටㅏ왔ㄷr.<br>
 익숙ṑト스ıㅁビ Ꙕ딘フГ 달ㄹr진 모습으로.<br>
-우ય는 ユ 변호r오토 ユ ㅇビનાᨈㅓ 만난 두 H의 ๐ㅣ࿁ㅑᥐㅣ를 ᥐㅣ록했ㄷr.
+우ય는 ユ 변호r와 ユ ㅇビનાᨈㅓ 만난 두 H의 ๐ㅣ࿁ㅑᥐㅣ를 ᥐㅣ록했ㄷr.
 </p>
 </div>
 <div class="p2-profile-card">
@@ -1542,7 +1541,6 @@ box-shadow: 0 0 6px #ff66b2;
 <div>입어보고 싶다면 <span class="action-badge badge-drag">DRAG!</span></div>
 </div>
 <div class="character-canvas" id="characterCanvas" style="position: relative;">
-<!-- 파트1 아바타 아래로 살짝 내림 (top 및 transform 조정) -->
 <img id="base-character" src="p1-avatar.png" alt="Part 1 캐릭터 베이스" style="top: 18px;">
 <img id="layer-hair" class="clothing-layer" alt="" style="left:0; top:18px;">
 <img id="layer-makeup" class="clothing-layer" alt="" style="left:0; top:18px;">
@@ -1596,10 +1594,26 @@ box-shadow: 0 0 6px #ff66b2;
 </div>
 </div>
 
+</div>
+<!-- 화면 자동 반응형 스케일 래퍼 끝 -->
+
 <script>
 let currentZIndex = 50;
 const usedItemIds = new Set();
 let currentCategory = 'tops';
+
+/* 화면 해상도 자동 스케일링 함수 (1160x730 기준) */
+function resizeApp() {
+  const scaler = document.getElementById('app-scaler');
+  if (!scaler) return;
+
+  const baseWidth = 1160;
+  const baseHeight = 730;
+  const scale = Math.min(window.innerWidth / baseWidth, window.innerHeight / baseHeight);
+
+  scaler.style.transform = `scale(${scale})`;
+}
+window.addEventListener('resize', resizeApp);
 
 function toggleStar(starElem) {
   starElem.classList.toggle('starred');
@@ -1634,12 +1648,13 @@ shoes: [
 { id: 'PLATFORM FLIP-FLOP', code: '#0304754', codeName: 'PLATFORM FLIP-FLOP', name: '통굽 쪼리', image: 'p1-platform flip-flop.png' }
 ],
 acc: [
+{ id: 'EARPHONES', code: '#0494830', codeName: 'EARPHONES', name: '줄 이어폰', image: 'p1-earphones.png', blueWin: true, koreanDesc: '돌돌 감아 ⊂ㅏLㅣ는 レㅓ와 나만의 갬성.' },
 { id: 'BIG FRAME SUNGLASSES', code: '#0494831', codeName: 'BIG FRAME SUNGLASSES', name: '빅프레임 선글라스', image: 'p1-bigframesunglasses.png' },
 { id: 'HEADSET', code: '#0494832', codeName: 'HEADSET', name: '헤드셋', image: 'p1-headset.png' },
 { id: 'RIMLESS GLASSES', code: '#0494833', codeName: 'RIMLESS GLASSES', name: '무테 안경', image: 'p1-rimless glasses.png', blueWin: true, koreanDesc: 'スı적인 분위ᥐㅣ를 완성ṑト는 ロド법.' },
 { id: 'RING EARRINGS', code: '#0494834', codeName: 'RING EARRINGS', name: '링 귀걸이', image: 'p1-ring earrings.png' },
-{ id: 'COLOR STOCKINGS', code: '#0494834', codeName: 'COLOR STOCKINGS', name: '컬러 스타킹', image: 'p1-color stockings.png' },
-{ id: 'NEWSBOY CAP', code: '#0494835', codeName: 'NEWSBOY CAP', name: '뉴스보이 캡', image: 'p1-newsboy cap.png' },
+{ id: 'COLOR STOCKINGS', code: '#0494835', codeName: 'COLOR STOCKINGS', name: '컬러 스타킹', image: 'p1-color stockings.png' },
+{ id: 'NEWSBOY CAP', code: '#0494836', codeName: 'NEWSBOY CAP', name: '뉴스보이 캡', image: 'p1-newsboy cap.png' }
 ],
 skins: [
 { id: 'skin1', color: '#fbeee1', filter: 'brightness(1.05) sepia(0.1)' },
@@ -1881,7 +1896,7 @@ line.style.transform = `translate(${start.x}px, ${start.y}px) rotate(${angle}deg
 line.style.display = 'block';
 }
 
-// 캔버스 드롭 이벤트
+// 캔버스 드롭 이벤트 (1160 캔버스 스케일 반영)
 const characterCanvas = document.getElementById('characterCanvas');
 characterCanvas.ondragover = (e) => {
 e.preventDefault();
@@ -1901,6 +1916,9 @@ return;
 if (usedItemIds.has(item.id)) return;
 
 const canvasRect = characterCanvas.getBoundingClientRect();
+const scaler = document.getElementById('app-scaler');
+const currentScale = scaler ? scaler.getBoundingClientRect().width / 1160 : 1;
+
 const newLayer = document.createElement('img');
 newLayer.src = item.image;
 newLayer.className = 'clothing-layer';
@@ -1917,8 +1935,8 @@ const styles = {
 'BABY T-SHIRT': { scale: 0.51 },
 'LINGERIE': { scale: 0.32 },
 'LOW-RISE': { scale: 1.0 },
-'CAPRI DENIM': { scale: 0.48 },
-'CAPRI BROWN': { scale: 0.48 },
+'CAPRI DENIM': { scale: 0.425 },
+'CAPRI BROWN': { scale: 0.425 },
 'SUSPENDERS': { scale: 0.75 },
 'COLOR SKINNY JEANS': { scale: 0.54 },
 'SHORTS': { scale: 0.48 },
@@ -1929,6 +1947,7 @@ const styles = {
 'HEELYS': { scale: 0.4 },
 'STILETTO HEEL': { scale: 0.34 },
 'PLATFORM FLIP-FLOP': { scale: 0.4 },
+'EARPHONES': { scale: 0.35 },
 'BIG FRAME SUNGLASSES': { scale: 0.25 },
 'HEADSET': { scale: 0.3 },
 'RIMLESS GLASSES': { scale: 0.25 },
@@ -1940,8 +1959,8 @@ const styles = {
 const itemStyle = styles[item.codeName] || { scale: 0.5 };
 const scaleVal = itemStyle.scale;
 
-const dropX = (e.clientX - canvasRect.left) - (canvasRect.width / 2);
-const dropY = (e.clientY - canvasRect.top) - (canvasRect.height / 2);
+const dropX = ((e.clientX - canvasRect.left) / currentScale) - (characterCanvas.offsetWidth / 2);
+const dropY = ((e.clientY - canvasRect.top) / currentScale) - (characterCanvas.offsetHeight / 2);
 
 newLayer.style.position = 'absolute';
 newLayer.style.left = `${dropX}px`;
@@ -1961,8 +1980,9 @@ let initialLeft = parseFloat(newLayer.style.left || '0');
 let initialTop = parseFloat(newLayer.style.top || '0');
 
 function onDragMove(moveEvent) {
-const dx = moveEvent.clientX - startX;
-const dy = moveEvent.clientY - startY;
+const liveScale = scaler ? scaler.getBoundingClientRect().width / 1160 : 1;
+const dx = (moveEvent.clientX - startX) / liveScale;
+const dy = (moveEvent.clientY - startY) / liveScale;
 newLayer.style.left = `${initialLeft + dx}px`;
 newLayer.style.top = `${initialTop + dy}px`;
 }
@@ -2041,6 +2061,7 @@ showCategory('tops', document.querySelector('.category-btn:nth-child(1)'));
 }
 
 window.onload = () => {
+resizeApp();
 showCategory('tops', document.querySelector('.category-btn:nth-child(1)'));
 switchBeautyTab('hairs', document.querySelector('.beauty-tab-btn'));
 if (wardrobeData.hairs.length > 0) applyCustom('hairs', wardrobeData.hairs[0]);
